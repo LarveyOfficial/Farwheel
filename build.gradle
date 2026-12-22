@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'maven.modrinth:distanthorizons:3.4.0-1.21.1'
+    compileOnly 'maven.modrinth:distanthorizons:3.4.2-1.21.1'
     compileOnly 'dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.4'
     compileOnly 'com.simibubi.create:create-1.21.1:6.0.10-281:slim'
     compileOnly files('run/mods/copycats-3.0.11+mc.1.21.1-neoforge.jar')
