@@ -32,4 +32,6 @@ A compatibility layer between Flywheel model rendering and Distant Horizons bloc
   - Steam Whistle
   - Straight Train rails
   - Belts
+  - Factory Gauges
+  - Windows and Window Panes
   - Copycat+ Blocks (only render the copycat default texture)
