@@ -14,6 +14,8 @@ import com.larvey.farwheel.create.fixes.SteamEngine;
 import com.larvey.farwheel.create.fixes.WhistleMouth;
 import com.simibubi.create.content.contraptions.actors.harvester.HarvesterBlock;
 import com.simibubi.create.content.contraptions.actors.roller.RollerBlock;
+import com.simibubi.create.content.decoration.palettes.GlassPaneBlock;
+import com.simibubi.create.content.decoration.palettes.WindowBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.decoration.steamWhistle.WhistleBlock;
 import com.simibubi.create.content.equipment.bell.AbstractBellBlock;
@@ -42,6 +44,11 @@ public class CreateFixes {
 			|| blockState.getBlock() instanceof AbstractBellBlock
 			|| blockState.getBlock() instanceof FactoryPanelBlock
 			|| SlidingDoor.isOpen(blockState);
+	}
+
+	/** Create's window blocks and glass panes */
+	public static boolean isWindow(BlockState blockState) {
+		return blockState.getBlock() instanceof WindowBlock || blockState.getBlock() instanceof GlassPaneBlock;
 	}
 
 	/** Adds the parts Create draws outside Flywheel */
