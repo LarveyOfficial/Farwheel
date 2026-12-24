@@ -3,6 +3,7 @@ package com.larvey.farwheel;
 import com.larvey.farwheel.copycats.CopycatsFixes;
 import com.larvey.farwheel.create.CreateFixes;
 import com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial;
+import com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass;
 import com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent;
 import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiEventParam;
 import dev.engine_room.flywheel.api.visualization.VisualizerRegistry;
@@ -36,6 +37,12 @@ public class BlockStateRules extends DhApiBlockStateWrapperCreatedEvent {
 			&& event.value.getBlockStateWrapper().getWrappedMcObject() instanceof BlockState blockState
 			&& CreateFixes.takesOver(blockState)) {
 			event.value.setAllowApiModelOverride(true);
+		}
+		// Create windows
+		if (ModList.get().isLoaded("create")
+			&& event.value.getBlockStateWrapper().getWrappedMcObject() instanceof BlockState blockState
+			&& CreateFixes.isWindow(blockState)) {
+			event.value.setRenderPass(EDhApiTerrainRenderPass.TRANSPARENT);
 		}
 		// Copycats+ blocks
 		if (ModList.get().isLoaded("copycats")

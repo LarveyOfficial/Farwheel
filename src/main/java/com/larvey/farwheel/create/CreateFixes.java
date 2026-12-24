@@ -2,6 +2,7 @@ package com.larvey.farwheel.create;
 
 import com.larvey.farwheel.Quad;
 import com.larvey.farwheel.create.fixes.Bell;
+import com.larvey.farwheel.create.fixes.FactoryGauge;
 import com.larvey.farwheel.create.fixes.FluidPipe;
 import com.larvey.farwheel.create.fixes.FluidTank;
 import com.larvey.farwheel.create.fixes.HarvesterBlade;
@@ -13,6 +14,8 @@ import com.larvey.farwheel.create.fixes.SteamEngine;
 import com.larvey.farwheel.create.fixes.WhistleMouth;
 import com.simibubi.create.content.contraptions.actors.harvester.HarvesterBlock;
 import com.simibubi.create.content.contraptions.actors.roller.RollerBlock;
+import com.simibubi.create.content.decoration.palettes.GlassPaneBlock;
+import com.simibubi.create.content.decoration.palettes.WindowBlock;
 import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import com.simibubi.create.content.decoration.steamWhistle.WhistleBlock;
 import com.simibubi.create.content.equipment.bell.AbstractBellBlock;
@@ -21,6 +24,7 @@ import com.simibubi.create.content.fluids.spout.SpoutBlock;
 import com.simibubi.create.content.fluids.tank.FluidTankBlock;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.steamEngine.SteamEngineBlock;
+import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import dev.engine_room.flywheel.api.instance.InstancerProvider;
 import net.minecraft.core.Direction;
@@ -38,7 +42,13 @@ public class CreateFixes {
 			|| blockState.getBlock() instanceof WhistleBlock
 			|| blockState.getBlock() instanceof SpoutBlock
 			|| blockState.getBlock() instanceof AbstractBellBlock
+			|| blockState.getBlock() instanceof FactoryPanelBlock
 			|| SlidingDoor.isOpen(blockState);
+	}
+
+	/** Create's window blocks and glass panes */
+	public static boolean isWindow(BlockState blockState) {
+		return blockState.getBlock() instanceof WindowBlock || blockState.getBlock() instanceof GlassPaneBlock;
 	}
 
 	/** Adds the parts Create draws outside Flywheel */
@@ -69,6 +79,9 @@ public class CreateFixes {
 		}
 		if (blockState.getBlock() instanceof AbstractBellBlock) {
 			Bell.add(instancerProvider, blockState);
+		}
+		if (blockState.getBlock() instanceof FactoryPanelBlock) {
+			FactoryGauge.add(instancerProvider, blockState);
 		}
 	}
 
