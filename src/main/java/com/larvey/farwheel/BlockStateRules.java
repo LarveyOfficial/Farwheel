@@ -2,7 +2,6 @@ package com.larvey.farwheel;
 
 import com.larvey.farwheel.copycats.CopycatsFixes;
 import com.larvey.farwheel.create.CreateFixes;
-import com.seibel.distanthorizons.api.DhApi;
 import com.seibel.distanthorizons.api.enums.rendering.EDhApiBlockMaterial;
 import com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainRenderPass;
 import com.seibel.distanthorizons.api.methods.events.abstractEvents.DhApiBlockStateWrapperCreatedEvent;
@@ -39,9 +38,8 @@ public class BlockStateRules extends DhApiBlockStateWrapperCreatedEvent {
 			&& CreateFixes.takesOver(blockState)) {
 			event.value.setAllowApiModelOverride(true);
 		}
-		// Create windows, needs DH API 7.4
-		if (DhApi.getApiMajorVersion() >= 7 && DhApi.getApiMinorVersion() >= 4
-			&& ModList.get().isLoaded("create")
+		// Create windows
+		if (ModList.get().isLoaded("create")
 			&& event.value.getBlockStateWrapper().getWrappedMcObject() instanceof BlockState blockState
 			&& CreateFixes.isWindow(blockState)) {
 			event.value.setRenderPass(EDhApiTerrainRenderPass.TRANSPARENT);
